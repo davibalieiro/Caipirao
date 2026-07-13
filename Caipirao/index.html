@@ -1,0 +1,3170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caipirão — O verdadeiro sabor caseiro em Salto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+  <style>
+    :root {
+      --primary: #9E1B1B;
+      --primary-dark: #7A1414;
+      --secondary: #D97706;
+      --background: #FFF8F0;
+      --cream-deep: #F5E6D3;
+      --dark: #1A1A1A;
+      --text: #4B4B4B;
+      --green-herb: #4A7C59;
+      --white: #FFFFFF;
+      --shadow-soft: 0 10px 30px -10px rgba(26, 26, 26, 0.15);
+      --shadow-card: 0 4px 16px rgba(26, 26, 26, 0.08);
+      --radius: 18px;
+      font-size: 16px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--background);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    h1,
+    h2,
+    h3,
+    .display {
+      font-family: 'Fraunces', serif;
+      color: var(--dark);
+      line-height: 1.05;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .eyebrow::before {
+      content: '';
+      width: 18px;
+      height: 2px;
+      background: var(--secondary);
+      display: inline-block;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 100px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--white);
+      box-shadow: 0 8px 20px -6px rgba(158, 27, 27, 0.55);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px -6px rgba(158, 27, 27, 0.6);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--dark);
+      border: 2px solid var(--dark);
+    }
+
+    .btn-outline:hover {
+      background: var(--dark);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    .btn-sm {
+      padding: 10px 20px;
+      font-size: 0.85rem;
+    }
+
+    /* ===== reveal on scroll ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .7s cubic-bezier(.21, .6, .35, 1), transform .7s cubic-bezier(.21, .6, .35, 1);
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===================== NAVBAR ===================== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(255, 248, 240, 0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(26, 26, 26, 0.06);
+      transition: background .3s ease, box-shadow .3s ease;
+    }
+
+    .navbar.scrolled {
+      box-shadow: 0 6px 24px -8px rgba(26, 26, 26, 0.12);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 80px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Fraunces', serif;
+      font-weight: 800;
+      font-size: 1.5rem;
+      color: var(--dark);
+    }
+
+    .logo .mark {
+      width: 40px;
+      height: 40px;
+      background: var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--background);
+      font-size: 1.2rem;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .logo .mark::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border: 1.5px dashed var(--secondary);
+      border-radius: 50%;
+    }
+
+    .unit-selector-wrapper {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--cream-deep);
+      padding: 6px 14px;
+      border-radius: 100px;
+      border: 1px solid rgba(26, 26, 26, 0.08);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--dark);
+      margin-left: 14px;
+    }
+
+    .unit-select {
+      background: transparent;
+      border: none;
+      font-family: inherit;
+      font-weight: 700;
+      color: var(--dark);
+      cursor: pointer;
+      outline: none;
+      font-size: 0.88rem;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="%231A1A1A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>') no-repeat right center;
+      background-size: 10px;
+      padding-right: 14px;
+    }
+
+    .unit-selector-wrapper .pin-icon {
+      width: 15px;
+      height: 15px;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .nav-links a {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--dark);
+      position: relative;
+      padding: 4px 0;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      background: var(--secondary);
+      transition: width .25s ease;
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .nav-links a.active {
+      color: var(--primary);
+    }
+
+    .nav-cta-area {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .hamburger {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--cream-deep);
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mobile-menu {
+      position: fixed;
+      top: 80px;
+      left: 0;
+      right: 0;
+      background: var(--background);
+      z-index: 999;
+      transform: translateY(-110%);
+      transition: transform .35s cubic-bezier(.21, .6, .35, 1);
+      box-shadow: 0 12px 24px -10px rgba(26, 26, 26, 0.15);
+      padding: 24px;
+      visibility: hidden;
+    }
+
+    .mobile-menu.open {
+      transform: translateY(0);
+      visibility: visible;
+    }
+
+    .mobile-menu a {
+      display: block;
+      padding: 16px 4px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      border-bottom: 1px solid rgba(26, 26, 26, 0.08);
+    }
+
+    /* ===================== HERO ===================== */
+    .hero {
+      position: relative;
+      padding: 160px 0 100px;
+      overflow: hidden;
+    }
+
+    .hero-blob {
+      position: absolute;
+      top: -180px;
+      right: -160px;
+      width: 680px;
+      height: 680px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, var(--secondary) 0%, var(--primary) 100%);
+      opacity: 0.12;
+      z-index: 0;
+    }
+
+    .hero-stripes {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 140px;
+      background: repeating-linear-gradient(135deg, var(--cream-deep) 0 18px, transparent 18px 36px);
+      opacity: 0.6;
+      z-index: 0;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .hero-copy h1 {
+      /* Substitua a linha do font-size por esta: */
+      font-size: clamp(2rem, 8vw, 3.6rem);
+      font-weight: 700;
+      margin-bottom: 22px;
+    }
+
+    .hero-copy h1 em {
+      font-style: italic;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .hero-copy p.lead {
+      font-size: 1.15rem;
+      color: var(--text);
+      max-width: 480px;
+      margin-bottom: 32px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+
+    .hero-trust {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .hero-trust .item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    .hero-trust .item i {
+      color: var(--secondary);
+      width: 18px;
+      height: 18px;
+    }
+
+    .hero-image-wrap {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .plate-container {
+      position: relative;
+      width: 460px;
+      max-width: 100%;
+    }
+
+    .plate-shadow {
+      width: 100%;
+      aspect-ratio: 1/1;
+      height: auto;
+      border-radius: 50%;
+      background: var(--white);
+      box-shadow: var(--shadow-soft), inset 0 0 0 14px var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .plate-shadow img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .stamp-badge {
+      position: absolute;
+      top: -10px;
+      left: -30px;
+      width: 110px;
+      height: 110px;
+      background: var(--secondary);
+      border-radius: 50%;
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-weight: 800;
+      font-size: 0.8rem;
+      line-height: 1.2;
+      transform: rotate(-14deg);
+      box-shadow: 0 10px 24px -6px rgba(217, 119, 6, 0.55);
+      border: 3px dashed rgba(255, 255, 255, 0.6);
+    }
+
+    .float-leaf {
+      position: absolute;
+      width: 90px;
+      bottom: -30px;
+      right: 10px;
+      opacity: 0.9;
+      animation: sway 5s ease-in-out infinite;
+    }
+
+    @keyframes sway {
+
+      0%,
+      100% {
+        transform: rotate(-4deg) translateY(0);
+      }
+
+      50% {
+        transform: rotate(4deg) translateY(-8px);
+      }
+    }
+
+    /* ===================== INFO BAR ===================== */
+    .info-bar {
+      background: var(--dark);
+      padding: 38px 0;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--background);
+    }
+
+    .info-item .icon-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(217, 119, 6, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--secondary);
+    }
+
+    .info-item .icon-circle i {
+      width: 22px;
+      height: 22px;
+    }
+
+    .info-item .label {
+      font-size: 0.78rem;
+      color: #b8b3ad;
+      font-weight: 500;
+    }
+
+    .info-item .value {
+      font-weight: 700;
+      color: var(--white);
+      font-size: 0.95rem;
+    }
+
+    /* ===================== AVALIAÇÕES ===================== */
+    .reviews {
+      padding: 90px 0 60px;
+      text-align: center;
+    }
+
+    .reviews h2 {
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      margin: 14px 0 12px;
+    }
+
+    .reviews .sub {
+      max-width: 520px;
+      margin: 0 auto 50px;
+      color: var(--text);
+    }
+
+    .score-row {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 56px;
+      flex-wrap: wrap;
+    }
+
+    .score-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 26px 34px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      min-width: 230px;
+      text-align: left;
+    }
+
+    .score-card .platform-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--white);
+      flex-shrink: 0;
+    }
+
+    .score-card.google .platform-icon {
+      background: #4285F4;
+    }
+
+    .score-card.ifood .platform-icon {
+      background: var(--primary);
+    }
+
+    .score-card .score {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--dark);
+      font-family: 'Fraunces', serif;
+    }
+
+    .stars {
+      color: var(--secondary);
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+    }
+
+    .score-card .count {
+      font-size: 0.78rem;
+      color: var(--text);
+    }
+
+    .testimonial-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      text-align: left;
+    }
+
+    .testimonial {
+      background: var(--cream-deep);
+      border-radius: var(--radius);
+      padding: 28px;
+      position: relative;
+    }
+
+    .testimonial .quote-mark {
+      font-family: 'Fraunces', serif;
+      font-size: 3rem;
+      color: var(--secondary);
+      opacity: 0.4;
+      line-height: 0.5;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .testimonial p {
+      font-size: 0.95rem;
+      color: var(--dark);
+      margin-bottom: 18px;
+    }
+
+    .testimonial .author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .testimonial .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .testimonial .author .name {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--dark);
+    }
+
+    .testimonial .author .stars {
+      font-size: 0.7rem;
+    }
+
+    /* ===================== CARDÁPIO ===================== */
+    .menu-section {
+      padding: 90px 0;
+      background: var(--cream-deep);
+      position: relative;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 560px;
+      margin: 0 auto 50px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      margin: 14px 0 12px;
+    }
+
+    .section-head p {
+      color: var(--text);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .dish-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      transition: transform .3s ease, box-shadow .3s ease;
+      position: relative;
+    }
+
+    .dish-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 36px -12px rgba(26, 26, 26, 0.18);
+    }
+
+    .dish-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .dish-body {
+      padding: 22px 22px 24px;
+      position: relative;
+    }
+
+    .dish-body h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .dish-body .desc {
+      font-size: 0.85rem;
+      color: var(--text);
+      margin-bottom: 18px;
+      min-height: 40px;
+    }
+
+    .dish-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .price-tag {
+      font-family: 'Fraunces', serif;
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: var(--primary);
+      background: var(--cream-deep);
+      padding: 4px 14px;
+      border-radius: 8px;
+      transform: rotate(-2deg);
+      transition: transform .25s ease;
+      position: relative;
+    }
+
+    .price-tag::before {
+      content: '';
+      position: absolute;
+      top: -6px;
+      left: 14px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--secondary);
+    }
+
+    .dish-card:hover .price-tag {
+      transform: rotate(0deg) scale(1.05);
+    }
+
+    .order-btn-sm {
+      background: var(--dark);
+      color: var(--white);
+      padding: 9px 18px;
+      border-radius: 100px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background .25s ease;
+    }
+
+    .order-btn-sm:hover {
+      background: var(--primary);
+    }
+
+    .badge-tag {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: var(--secondary);
+      color: var(--white);
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 5px 12px;
+      border-radius: 100px;
+      z-index: 2;
+    }
+
+    .menu-cta {
+      text-align: center;
+      margin-top: 48px;
+    }
+
+    .menu-extended {
+      display: none;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .menu-extended.show {
+      display: grid !important;
+      opacity: 1;
+      animation: fadeInExtended 0.5s ease forwards;
+    }
+
+    @keyframes fadeInExtended {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ===================== PROMO BANNER ===================== */
+    .promo {
+      padding: 60px 0;
+    }
+
+    .promo-banner {
+      background: linear-gradient(120deg, var(--primary) 0%, var(--primary-dark) 100%);
+      border-radius: 28px;
+      padding: 48px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 40px;
+      position: relative;
+      overflow: hidden;
+      color: var(--white);
+    }
+
+    .promo-banner::before {
+      content: '';
+      position: absolute;
+      right: -60px;
+      top: -60px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .promo-img {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid rgba(255, 255, 255, 0.25);
+      flex-shrink: 0;
+    }
+
+    .promo-text .eyebrow {
+      color: var(--secondary);
+    }
+
+    .promo-text .eyebrow::before {
+      background: var(--white);
+    }
+
+    .promo-text h3 {
+      color: var(--white);
+      font-size: 1.8rem;
+      margin: 10px 0 8px;
+    }
+
+    .promo-text p {
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.95rem;
+    }
+
+    .coupon {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 2px dashed rgba(255, 255, 255, 0.5);
+      padding: 10px 18px;
+      border-radius: 10px;
+      margin-top: 16px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      font-size: 0.95rem;
+    }
+
+    .promo-action {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .promo-action .btn {
+      background: var(--secondary);
+      color: var(--dark);
+      box-shadow: 0 8px 20px -6px rgba(217, 119, 6, 0.6);
+    }
+
+    .promo-action .btn:hover {
+      background: var(--white);
+    }
+
+    /* ===================== SOBRE ===================== */
+    .about {
+      padding: 100px 0;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .about-img-wrap {
+      position: relative;
+    }
+
+    .about-img-wrap img {
+      border-radius: 24px;
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .about-stat-card {
+      position: absolute;
+      bottom: -28px;
+      right: -28px;
+      background: var(--secondary);
+      color: var(--white);
+      border-radius: 18px;
+      padding: 22px 26px;
+      box-shadow: 0 16px 30px -10px rgba(217, 119, 6, 0.5);
+      text-align: center;
+    }
+
+    .about-stat-card .num {
+      font-family: 'Fraunces', serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      display: block;
+    }
+
+    .about-stat-card .lbl {
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .about-copy h2 {
+      font-size: clamp(1.9rem, 3vw, 2.6rem);
+      margin: 14px 0 20px;
+    }
+
+    .about-copy p {
+      margin-bottom: 24px;
+      line-height: 1.7;
+    }
+
+    .about-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .feature-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .feature-item .icon-circle {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--cream-deep);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .feature-item .icon-circle i {
+      width: 20px;
+      height: 20px;
+    }
+
+    .feature-item h4 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 4px;
+    }
+
+    .feature-item p {
+      font-size: 0.82rem;
+      color: var(--text);
+      margin: 0;
+    }
+
+    /* ===================== COMO PEDIR ===================== */
+    .how-it-works {
+      padding: 90px 0;
+      background: var(--dark);
+      color: var(--background);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .how-it-works .section-head h2,
+    .how-it-works .section-head p {
+      color: var(--background);
+    }
+
+    .how-it-works .eyebrow {
+      color: var(--secondary);
+    }
+
+    .how-it-works .eyebrow::before {
+      background: var(--secondary);
+    }
+
+    .steps-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      position: relative;
+    }
+
+    .step-card {
+      background: rgba(255, 248, 240, 0.05);
+      border: 1px solid rgba(255, 248, 240, 0.12);
+      border-radius: 20px;
+      padding: 36px 28px;
+      text-align: center;
+      position: relative;
+    }
+
+    .step-num {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--primary);
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+    }
+
+    .step-num i {
+      width: 28px;
+      height: 28px;
+    }
+
+    .step-card h3 {
+      color: var(--background);
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+
+    .step-card p {
+      font-size: 0.88rem;
+      color: #b8b3ad;
+    }
+
+    .step-connector {
+      position: absolute;
+      top: 32px;
+      left: 100%;
+      width: 32px;
+      height: 2px;
+      background: repeating-linear-gradient(90deg, var(--secondary) 0 6px, transparent 6px 12px);
+      display: none;
+    }
+
+    /* ===================== GALERIA ===================== */
+    .gallery {
+      padding: 90px 0;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: 180px;
+      gap: 16px;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 16px;
+      transition: transform .4s ease, filter .4s ease;
+    }
+
+    .gallery-item {
+      overflow: hidden;
+      border-radius: 16px;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .gallery-item:nth-child(1) {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+
+    .gallery-item:nth-child(4) {
+      grid-row: span 2;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.08);
+    }
+
+    .gallery-item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 60%, rgba(26, 26, 26, 0.55) 100%);
+      opacity: 0;
+      transition: opacity .3s ease;
+    }
+
+    .gallery-item:hover::after {
+      opacity: 1;
+    }
+
+    .gallery-item .tag {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.85rem;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all .3s ease;
+      z-index: 2;
+    }
+
+    .gallery-item:hover .tag {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===================== LOCALIZAÇÃO ===================== */
+    .location {
+      padding: 90px 0;
+      background: var(--cream-deep);
+    }
+
+    .location-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: stretch;
+    }
+
+    .map-wrap {
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      min-height: 420px;
+    }
+
+    .map-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .location-info {
+      background: var(--white);
+      border-radius: 24px;
+      padding: 40px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .location-info h3 {
+      font-size: 1.6rem;
+      margin-bottom: 24px;
+    }
+
+    .loc-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 22px;
+    }
+
+    .loc-item .icon-circle {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--cream-deep);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .loc-item h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 3px;
+    }
+
+    .loc-item p {
+      font-size: 0.85rem;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .location-info .btn {
+      margin-top: 10px;
+      align-self: flex-start;
+    }
+
+    /* ===================== CTA FINAL ===================== */
+    .final-cta {
+      background: var(--primary);
+      padding: 90px 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .final-cta::before {
+      content: '';
+      position: absolute;
+      top: -100px;
+      left: -100px;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .final-cta::after {
+      content: '';
+      position: absolute;
+      bottom: -120px;
+      right: -80px;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .final-cta h2 {
+      color: var(--white);
+      font-size: clamp(2rem, 3.6vw, 2.8rem);
+      max-width: 640px;
+      margin: 0 auto 32px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .final-cta .btn-primary {
+      background: var(--white);
+      color: var(--primary);
+      font-size: 1.05rem;
+      padding: 18px 40px;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.3);
+    }
+
+    .final-cta .btn-primary:hover {
+      background: var(--dark);
+      color: var(--white);
+    }
+
+    /* ===================== FOOTER ===================== */
+    footer {
+      background: var(--dark);
+      color: #b8b3ad;
+      padding: 64px 0 28px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1.1fr;
+      gap: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(255, 248, 240, 0.1);
+    }
+
+    .footer-brand .logo {
+      color: var(--background);
+      margin-bottom: 14px;
+    }
+
+    .footer-brand p {
+      font-size: 0.88rem;
+      line-height: 1.6;
+      max-width: 280px;
+    }
+
+    .footer-col h4 {
+      color: var(--background);
+      font-size: 0.95rem;
+      margin-bottom: 18px;
+      font-weight: 700;
+    }
+
+    .footer-col a,
+    .footer-col p {
+      display: block;
+      font-size: 0.86rem;
+      color: #b8b3ad;
+      margin-bottom: 12px;
+      transition: color .2s ease;
+    }
+
+    .footer-col a:hover {
+      color: var(--secondary);
+    }
+
+    .social-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .social-row a {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255, 248, 240, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+    }
+
+    .social-row a:hover {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 24px;
+      font-size: 0.8rem;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* ===================== FLOATING ELEMENTS ===================== */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      width: 62px;
+      height: 62px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 24px -6px rgba(37, 211, 102, 0.6);
+      z-index: 900;
+      color: var(--white);
+      transition: transform .25s ease;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.08);
+    }
+
+    .whatsapp-float i {
+      width: 30px;
+      height: 30px;
+    }
+
+    .whatsapp-float::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px solid #25D366;
+      animation: pulse-ring 2.2s ease-out infinite;
+    }
+
+    @keyframes pulse-ring {
+      0% {
+        transform: scale(1);
+        opacity: 0.6;
+      }
+
+      100% {
+        transform: scale(1.6);
+        opacity: 0;
+      }
+    }
+
+    .mobile-order-fixed {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 800;
+      padding: 14px 18px;
+      background: var(--background);
+      box-shadow: 0 -8px 24px -8px rgba(26, 26, 26, 0.2);
+    }
+
+    .mobile-order-fixed .btn {
+      width: 100%;
+      justify-content: center;
+    }
+
+    /* ===================== LOADER ===================== */
+    #loader {
+      position: fixed;
+      inset: 0;
+      background: var(--background);
+      z-index: 99999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.6s cubic-bezier(0.25, 1, 0.5, 1), visibility 0.6s ease;
+    }
+
+    #loader.hide {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .loader-content {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .loader-logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      animation: pulseLogo 1.6s ease-in-out infinite;
+    }
+
+    .loader-logo .mark {
+      width: 60px;
+      height: 60px;
+      background: var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--background);
+      font-size: 1.8rem;
+      flex-shrink: 0;
+      position: relative;
+      box-shadow: 0 10px 25px rgba(158, 27, 27, 0.25);
+    }
+
+    .loader-logo .mark::after {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border: 2px dashed var(--secondary);
+      border-radius: 50%;
+      animation: rotateDashed 4s linear infinite;
+    }
+
+    .loader-text {
+      font-family: 'Fraunces', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--dark);
+      letter-spacing: 0.02em;
+    }
+
+    .loader-bar {
+      width: 160px;
+      height: 4px;
+      background: var(--cream-deep);
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .loader-progress {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      border-radius: 10px;
+      animation: progressAnim 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      transform-origin: left;
+    }
+
+    @keyframes rotateDashed {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes pulseLogo {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.08);
+      }
+    }
+
+    @keyframes progressAnim {
+      0% {
+        transform: translateX(-100%) scaleX(0.2);
+      }
+
+      50% {
+        transform: translateX(0%) scaleX(1);
+      }
+
+      100% {
+        transform: translateX(100%) scaleX(0.2);
+      }
+    }
+
+    /* ===================== RESPONSIVE ===================== */
+    @media (max-width:1024px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-copy p.lead {
+        margin: 0 auto 32px;
+      }
+
+      .hero-btns {
+        justify-content: center;
+      }
+
+      .hero-trust {
+        justify-content: center;
+      }
+
+      .hero-image-wrap {
+        order: -1;
+      }
+
+      .info-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .testimonial-row {
+        grid-template-columns: 1fr;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-img-wrap img {
+        height: 360px;
+      }
+
+      .location-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .promo-banner {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 36px;
+      }
+
+      .promo-action {
+        align-items: center;
+      }
+    }
+
+    @media (max-width:768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .hero {
+        padding: 120px 0 80px;
+      }
+
+      .steps-row {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 140px;
+      }
+
+      .gallery-item:nth-child(1) {
+        grid-column: span 2;
+        grid-row: span 1;
+      }
+
+      .gallery-item:nth-child(4) {
+        grid-row: span 1;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .mobile-order-fixed {
+        display: block;
+      }
+
+      body {
+        padding-bottom: 78px;
+      }
+
+      .score-row {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .nav-cta-area .btn-primary {
+        display: none;
+      }
+
+      .stamp-badge {
+        width: 85px;
+        height: 85px;
+        font-size: 0.65rem;
+        left: 0px;
+        top: -10px;
+      }
+
+      .float-leaf {
+        width: 60px;
+        bottom: -15px;
+        right: 0px;
+      }
+    }
+
+    @media (max-width:480px) {
+
+      /* Mantém o que você já tinha: */
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-stat-card {
+        position: static;
+        margin-top: -40px;
+        display: inline-block;
+      }
+
+      /* --- ADICIONE ESTAS NOVAS REGRAS PARA O HERO --- */
+
+      /* Reduz um pouco o respiro superior e inferior */
+      .hero {
+        padding: 100px 0 60px;
+      }
+
+      /* Faz os botões ocuparem 100% da largura e empilharem */
+      .hero-btns {
+        flex-direction: column;
+        width: 100%;
+        gap: 12px;
+      }
+
+      .hero-btns .btn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      /* Diminui o espaço entre os selos de confiança para evitar quebra */
+      .hero-trust {
+        gap: 12px;
+      }
+
+      /* Reduz os elementos flutuantes do prato para não vazarem da tela */
+      .stamp-badge {
+        width: 75px;
+        height: 75px;
+        font-size: 0.6rem;
+        left: 10px;
+      }
+
+      .float-leaf {
+        width: 50px;
+        right: 10px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--secondary);
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 768px) {
+
+      /* 1. Reduz o prato e o respiro superior para o conteúdo caber na tela */
+      .hero {
+        padding: 110px 0 40px;
+      }
+
+      .plate-container {
+        max-width: 250px;
+        /* Controla o tamanho máximo do prato */
+        margin: 0 auto;
+      }
+
+      .hero-grid {
+        gap: 24px;
+        /* Aproxima a imagem do texto */
+      }
+
+      /* Ajusta proporcionalmente os selos flutuantes da imagem */
+      .stamp-badge {
+        width: 75px;
+        height: 75px;
+        font-size: 0.6rem;
+        left: -5px;
+        top: -5px;
+      }
+
+      .float-leaf {
+        width: 50px;
+        bottom: -15px;
+        right: -5px;
+      }
+
+      /* 2. Resolve o texto cortando nas laterais */
+      .eyebrow {
+        display: flex;
+        flex-wrap: wrap;
+        /* Permite que o texto quebre para a linha de baixo */
+        justify-content: center;
+        line-height: 1.4;
+      }
+
+      .hero-copy h1 {
+        font-size: clamp(1.8rem, 7.5vw, 2.4rem);
+        padding: 0 12px;
+        /* Dá uma folga lateral de segurança */
+        word-break: break-word;
+      }
+
+      /* 3. Salva o WhatsApp do encavalamento */
+      .whatsapp-float {
+        bottom: 84px;
+        /* Sobe o botão para cima da barra fixa */
+        right: 16px;
+        width: 54px;
+        height: 54px;
+      }
+    }
+
+    /* ===================== UNIT SELECTOR TRIGGER & TRAY ===================== */
+    .unit-selector-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--cream-deep);
+      padding: 8px 16px;
+      border-radius: 100px;
+      border: 1px solid rgba(26, 26, 26, 0.08);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-left: 14px;
+      transition: all 0.25s cubic-bezier(0.25, 1, 0.5, 1);
+      cursor: pointer;
+    }
+
+    .unit-selector-trigger:hover {
+      background: var(--white);
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(158, 27, 27, 0.08);
+      transform: translateY(-1px);
+    }
+
+    .unit-selector-trigger .pin-icon {
+      width: 15px;
+      height: 15px;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+    }
+
+    .unit-selector-trigger .chevron-icon {
+      width: 14px;
+      height: 14px;
+      color: var(--text);
+      transition: transform 0.25s ease;
+      display: flex;
+      align-items: center;
+    }
+
+    .unit-selector-trigger[aria-expanded="true"] .chevron-icon {
+      transform: rotate(180deg);
+    }
+
+    .unit-tray-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      visibility: hidden;
+      transition: visibility 0.4s;
+    }
+
+    .unit-tray-overlay.active {
+      visibility: visible;
+      transition: none;
+    }
+
+    .unit-tray-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(20, 20, 20, 0.65);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .unit-tray-overlay.active .unit-tray-backdrop {
+      opacity: 1;
+    }
+
+    .unit-tray-content {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      background: var(--background);
+      border-radius: 28px;
+      padding: 36px;
+      box-shadow: 0 25px 50px -12px rgba(26, 26, 26, 0.35);
+      z-index: 10;
+      opacity: 0;
+      transform: scale(0.96) translateY(12px);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      border: 3px solid var(--cream-deep);
+      overflow: hidden;
+      will-change: transform, opacity;
+    }
+
+    /* Elegant dashed border detail inside the tray matching the logo */
+    .unit-tray-content::after {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border: 2px dashed var(--secondary);
+      border-radius: 22px;
+      pointer-events: none;
+      opacity: 0.5;
+    }
+
+    .unit-tray-overlay.active .unit-tray-content {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    .unit-tray-handle {
+      display: none;
+      width: 40px;
+      height: 4px;
+      background: rgba(26, 26, 26, 0.15);
+      border-radius: 2px;
+      margin: -10px auto 20px;
+    }
+
+    .unit-tray-header {
+      position: relative;
+      margin-bottom: 28px;
+      text-align: center;
+      padding-top: 10px;
+    }
+
+    .unit-tray-header h3 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .tray-title-icon {
+      color: var(--primary);
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+    }
+
+    .unit-tray-header p {
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .unit-tray-close {
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--cream-deep);
+      color: var(--dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.25s ease;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .unit-tray-close:hover {
+      background: var(--primary);
+      color: var(--white);
+      transform: rotate(90deg);
+    }
+
+    .unit-tray-body {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .unit-card {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 22px;
+      border-radius: 18px;
+      background: var(--white);
+      border: 2px solid rgba(26, 26, 26, 0.05);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.25, 1, 0.5, 1);
+      position: relative;
+    }
+
+    .unit-card::before {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      border: 1px dashed transparent;
+      border-radius: 14px;
+      transition: border-color 0.25s ease;
+    }
+
+    .unit-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--secondary);
+      box-shadow: var(--shadow-card);
+    }
+
+    .unit-card:hover::before {
+      border-color: rgba(217, 119, 6, 0.3);
+    }
+
+    .unit-card.active {
+      border-color: var(--primary);
+      background: var(--white);
+      box-shadow: 0 8px 24px rgba(158, 27, 27, 0.08);
+    }
+
+    .unit-card.active::before {
+      border-color: rgba(158, 27, 27, 0.4);
+    }
+
+    .unit-card-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--cream-deep);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.25s ease;
+    }
+
+    .unit-card:hover .unit-card-icon {
+      background: var(--secondary);
+      color: var(--white);
+    }
+
+    .unit-card.active .unit-card-icon {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    .unit-card-info {
+      flex-grow: 1;
+    }
+
+    .unit-card-info h4 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .unit-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: var(--cream-deep);
+      color: var(--dark);
+      padding: 2px 8px;
+      border-radius: 100px;
+    }
+
+    .unit-card.active .unit-badge {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    .unit-address {
+      font-size: 0.85rem;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .unit-hours {
+      font-size: 0.78rem;
+      color: var(--text);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .unit-hours i {
+      width: 12px;
+      height: 12px;
+      display: flex;
+      align-items: center;
+    }
+
+    .unit-card-select-indicator {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid rgba(26, 26, 26, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: transparent;
+      transition: all 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .unit-card.active .unit-card-select-indicator {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    .unit-card-select-indicator i {
+      width: 14px;
+      height: 14px;
+      display: flex;
+      align-items: center;
+    }
+
+    .unit-tray-footer {
+      font-size: 0.82rem;
+      color: var(--text);
+      font-weight: 600;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-top: 1px solid rgba(26, 26, 26, 0.08);
+      padding-top: 20px;
+    }
+
+    .unit-tray-footer i {
+      width: 16px;
+      height: 16px;
+      color: var(--secondary);
+      display: flex;
+      align-items: center;
+    }
+
+    /* Transition classes for dynamic updates */
+    .fade-updating {
+      opacity: 0 !important;
+      transform: translateY(4px) !important;
+    }
+
+    .fade-transitionable {
+      transition: opacity 0.25s cubic-bezier(0.25, 1, 0.5, 1), transform 0.25s cubic-bezier(0.25, 1, 0.5, 1) !important;
+    }
+
+    /* Bottom Sheet on Mobile */
+    @media (max-width: 576px) {
+      .unit-tray-overlay {
+        align-items: flex-end;
+      }
+
+      .unit-tray-content {
+        max-width: 100%;
+        border-radius: 32px 32px 0 0;
+        opacity: 1;
+        transform: translateY(100%);
+        transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        padding: 30px 24px 40px;
+        border-width: 3px 0 0 0;
+        will-change: transform;
+      }
+
+      .unit-tray-content::after {
+        border-radius: 26px 26px 0 0;
+        inset: 6px 6px 0 6px;
+      }
+
+      .unit-tray-overlay.active .unit-tray-content {
+        transform: translateY(0);
+      }
+
+      .unit-tray-handle {
+        display: block;
+      }
+
+      .unit-tray-close {
+        top: 16px;
+        right: 16px;
+      }
+
+      .instagram-link {
+        color: #fff;
+        transition: color .3s ease;
+      }
+
+      .instagram-link:hover {
+        color: #9E1B1B;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="loader">
+    <div class="loader-content">
+      <div class="loader-logo">
+        <span class="mark"><i data-lucide="soup"></i></span>
+      </div>
+      <div class="loader-text">Preparando sabor caseiro...</div>
+      <div class="loader-bar">
+        <div class="loader-progress"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== UNIT SELECTOR TRAY ===================== -->
+  <div id="unitSelectorTray" class="unit-tray-overlay" role="dialog" aria-modal="true" aria-labelledby="trayTitle">
+    <div class="unit-tray-backdrop" id="unitTrayBackdrop"></div>
+    <div class="unit-tray-content">
+      <div class="unit-tray-handle"></div>
+
+      <div class="unit-tray-header">
+        <h3 id="trayTitle"><i data-lucide="soup" class="tray-title-icon"></i> Escolha sua Unidade</h3>
+        <p>Selecione onde deseja pedir seu sabor caseiro:</p>
+        <button class="unit-tray-close" id="unitTrayCloseBtn" aria-label="Fechar">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <div class="unit-tray-body">
+        <button class="unit-card active" data-unit="salto">
+          <div class="unit-card-icon">
+            <i data-lucide="map-pin"></i>
+          </div>
+          <div class="unit-card-info">
+            <h4>Salto <span class="unit-badge">Centro</span></h4>
+            <p class="unit-address">Av. Dom Pedro II, 12</p>
+            <p class="unit-hours"><i data-lucide="clock"></i> Ter a Dom · 11h-15h / 18h-22h</p>
+          </div>
+          <div class="unit-card-select-indicator">
+            <i data-lucide="check"></i>
+          </div>
+        </button>
+
+        <button class="unit-card" data-unit="indaiatuba">
+          <div class="unit-card-icon">
+            <i data-lucide="map-pin"></i>
+          </div>
+          <div class="unit-card-info">
+            <h4>Indaiatuba <span class="unit-badge">Vila Homero</span></h4>
+            <p class="unit-address">Rua Martha Camargo Ifanger, 18</p>
+            <p class="unit-hours"><i data-lucide="clock"></i> Ter a Dom · 11h-15h / 18h-22h</p>
+          </div>
+          <div class="unit-card-select-indicator">
+            <i data-lucide="check"></i>
+          </div>
+        </button>
+
+        <button class="unit-card" data-unit="campinas">
+          <div class="unit-card-icon">
+            <i data-lucide="map-pin"></i>
+          </div>
+          <div class="unit-card-info">
+            <h4>Campinas <span class="unit-badge">Centro</span></h4>
+            <p class="unit-address">Av. Francisco Glicério, 1234</p>
+            <p class="unit-hours"><i data-lucide="clock"></i> Ter a Dom · 11h-15h / 18h-22h</p>
+          </div>
+          <div class="unit-card-select-indicator">
+            <i data-lucide="check"></i>
+          </div>
+        </button>
+      </div>
+
+      <div class="unit-tray-footer">
+        <i data-lucide="truck"></i> Entrega rápida em todas as regiões atendidas.
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <div style="display: flex; align-items: center;">
+        <a href="#home" class="logo">
+          <span class="mark"><i data-lucide="soup"></i></span>
+          Caipirão
+        </a>
+        <button id="unitSelectorTrigger" class="unit-selector-trigger" aria-haspopup="dialog" aria-expanded="false">
+          <i data-lucide="map-pin" class="pin-icon"></i>
+          <span id="selectedUnitLabel">Salto</span>
+          <i data-lucide="chevron-down" class="chevron-icon"></i>
+        </button>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#cardapio">Cardápio</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+      <div class="nav-cta-area">
+        <a href="#contato" class="btn btn-primary"><i data-lucide="shopping-bag" style="width:16px;height:16px;"></i>
+          Peça Agora</a>
+        <button class="hamburger" id="hamburgerBtn" aria-label="Abrir menu" aria-expanded="false">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#home">Home</a>
+      <a href="#cardapio">Cardápio</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#contato">Contato</a>
+    </div>
+  </nav>
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero" id="home">
+    <div class="hero-blob"></div>
+    <div class="hero-stripes"></div>
+    <div class="container hero-grid">
+      <div class="hero-copy reveal">
+        <span class="eyebrow">Comida de verdade, feita com carinho</span>
+        <h1>O verdadeiro sabor do <em>Caipirão</em> na sua mesa.</h1>
+        <p class="lead">Marmitas, pratos executivos e delivery em Salto. Tempero de casa, no horário que você precisa.
+        </p>
+        <div class="hero-btns">
+          <a href="#contato" class="btn btn-primary"><i data-lucide="shopping-bag" style="width:18px;height:18px;"></i>
+            Pedir Agora</a>
+          <a href="#cardapio" class="btn btn-outline"><i data-lucide="book-open" style="width:18px;height:18px;"></i>
+            Ver Cardápio</a>
+        </div>
+        <div class="hero-trust">
+          <div class="item"><i data-lucide="star"></i> 4,6 no Google</div>
+          <div class="item"><i data-lucide="truck"></i> Entrega em 30-40min</div>
+          <div class="item"><i data-lucide="leaf"></i> Tempero caseiro</div>
+        </div>
+      </div>
+      <div class="hero-image-wrap reveal">
+        <div class="plate-container">
+          <div class="plate-shadow">
+            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=700&q=80"
+              alt="Prato executivo do Caipirão com arroz, feijão, carne e salada">
+          </div>
+          <div class="stamp-badge">Feito<br>em casa</div>
+          <img class="float-leaf" src="https://images.unsplash.com/photo-1622206151226-18ca2c9d680b?w=200&q=80" alt=""
+            style="border-radius:50%;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== INFO BAR ===================== -->
+  <section class="info-bar">
+    <div class="container info-grid">
+      <div class="info-item reveal">
+        <span class="icon-circle"><i data-lucide="clock"></i></span>
+        <div>
+          <div class="value" id="infoHours">Seg a Dom · 11h-22h</div>
+          <div class="label">Horário de funcionamento</div>
+        </div>
+      </div>
+      <div class="info-item reveal">
+        <span class="icon-circle"><i data-lucide="map-pin"></i></span>
+        <div>
+          <div class="value" id="infoLocal">Centro — Salto/SP</div>
+          <div class="label">Nossa localização</div>
+        </div>
+      </div>
+      <div class="info-item reveal">
+        <span class="icon-circle"><i data-lucide="truck"></i></span>
+        <div>
+          <div class="value">A partir de 30 min</div>
+          <div class="label">Delivery rápido</div>
+        </div>
+      </div>
+      <div class="info-item reveal">
+        <span class="icon-circle"><i data-lucide="phone"></i></span>
+        <div>
+          <div class="value" id="infoPhone">(11) 4029-7707</div>
+          <div class="label">WhatsApp</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== AVALIAÇÕES ===================== -->
+  <section class="reviews">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Quem prova, aprova</span>
+        <h2>O que dizem sobre a gente</h2>
+        <p>Avaliações reais de clientes que já sentiram o gostinho de casa do Caipirão.</p>
+      </div>
+
+      <div class="score-row reveal">
+        <div class="score-card google">
+          <span class="platform-icon">G</span>
+          <div>
+            <div class="score">4,6</div>
+            <div class="stars">★★★★★</div>
+            <div class="count">+320 avaliações no Google</div>
+          </div>
+        </div>
+        <div class="score-card ifood">
+          <span class="platform-icon"
+            style="background: #ea1d2c; display: flex; align-items: center; justify-content: center; padding: 4px;">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="white">
+              <path d="M6 16c1 5 6 9 10 9s9-4 10-9" stroke="white" stroke-width="3" stroke-linecap="round"
+                fill="none" />
+              <circle cx="25" cy="11" r="3" fill="white" />
+            </svg>
+          </span>
+          <div>
+            <div class="score">4,9</div>
+            <div class="stars">★★★★★</div>
+            <div class="count">+890 avaliações no iFood</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-row">
+        <div class="testimonial reveal">
+          <span class="quote-mark">"</span>
+          <p>Comida com gosto de casa de mãe. A marmita executiva é minha favorita pro almoço de trabalho.</p>
+          <div class="author">
+            <span class="avatar">RM</span>
+            <div>
+              <div class="name">Renata M.</div>
+              <div class="stars">★★★★★</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial reveal">
+          <span class="quote-mark">"</span>
+          <p>Entrega rapidíssima e o frango assado é simplesmente perfeito. Já é programa de toda semana aqui.</p>
+          <div class="author">
+            <span class="avatar">JC</span>
+            <div>
+              <div class="name">João C.</div>
+              <div class="stars">★★★★★</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial reveal">
+          <span class="quote-mark">"</span>
+          <p>A feijoada de sábado é imperdível. Atendimento atencioso e preço justo. Recomendo de olhos fechados.</p>
+          <div class="author">
+            <span class="avatar">PA</span>
+            <div>
+              <div class="name">Patrícia A.</div>
+              <div class="stars">★★★★★</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CARDÁPIO ===================== -->
+  <section class="menu-section" id="cardapio">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Nosso cardápio</span>
+        <h2>Pratos em destaque</h2>
+        <p>Os campeões de pedido, direto da nossa cozinha pra sua mesa.</p>
+      </div>
+
+      <div class="menu-grid">
+        <!-- MARMITA DE PARMEGIANA -->
+        <div class="dish-card reveal">
+          <span class="badge-tag">Mais pedido</span>
+          <img class="dish-img" src="img/parmegiana.png" alt="Marmita de Parmegiana">
+          <div class="dish-body">
+            <h3>Marmita de Parmegiana</h3>
+            <p class="desc">Filé à parmegiana suculento, acompanhado de arroz branco, feijão caseiro e batatas fritas.
+            </p>
+            <div class="dish-footer">
+              <span class="price-tag">R$ 55</span>
+              <a href="#contato" class="order-btn-sm">Pedir <i data-lucide="arrow-right"
+                  style="width:14px;height:14px;"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- MARMITA FILÉ MIGNON GRELHADO -->
+        <div class="dish-card reveal">
+          <img class="dish-img" src="https://images.unsplash.com/photo-1544025162-d76694265947?w=500&q=80"
+            alt="Marmita de Filé Mignon Grelhado">
+          <div class="dish-body">
+            <h3>Marmita Filé Mignon Grelhado</h3>
+            <p class="desc">Filé Mignon grelhado no ponto certo, servido com arroz, feijão, farofa da casa e batatas.
+            </p>
+            <div class="dish-footer">
+              <span class="price-tag">R$ 50</span>
+              <a href="#contato" class="order-btn-sm">Pedir <i data-lucide="arrow-right"
+                  style="width:14px;height:14px;"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- MARMITA DE FRANGO GRELHADO -->
+        <div class="dish-card reveal">
+          <span class="badge-tag">Saudável</span>
+          <img class="dish-img" src="https://images.unsplash.com/photo-1532550907401-a500c9a57435?w=500&q=80"
+            alt="Marmita de Frango Grelhado">
+          <div class="dish-body">
+            <h3>Marmita de Frango Grelhado</h3>
+            <p class="desc">Filé de frango grelhado marinado, acompanhado de arroz branco e legumes na manteiga.</p>
+            <div class="dish-footer">
+              <span class="price-tag">R$ 40</span>
+              <a href="#contato" class="order-btn-sm">Pedir <i data-lucide="arrow-right"
+                  style="width:14px;height:14px;"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Extended Menu containing more real items from Caipirão iFood -->
+      <div class="menu-grid menu-extended" id="extendedMenu">
+        <!-- ESTROGONOFE DE FILÉ MIGNON -->
+        <div class="dish-card reveal">
+          <span class="badge-tag">Clássico</span>
+          <img class="dish-img" src="https://images.unsplash.com/photo-1534939561126-855b8675edd7?w=500&q=80"
+            alt="Estrogonofe de Filé Mignon">
+          <div class="dish-body">
+            <h3>Estrogonofe de Filé Mignon</h3>
+            <p class="desc">Estrogonofe de filé mignon cremoso com cogumelos, acompanhado de arroz e batata chips.</p>
+            <div class="dish-footer">
+              <span class="price-tag">R$ 52</span>
+              <a href="#contato" class="order-btn-sm">Pedir <i data-lucide="arrow-right"
+                  style="width:14px;height:14px;"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- PICANHA GRELHADA -->
+        <div class="dish-card reveal">
+          <img class="dish-img" src="https://images.unsplash.com/photo-1546964124-0cce460f38ef?w=500&q=80"
+            alt="Picanha Grelhada">
+          <div class="dish-body">
+            <h3>Picanha Grelhada</h3>
+            <p class="desc">Picanha grelhada suculenta na chapa, servida com arroz, feijão, farofa e batatas fritas.</p>
+            <div class="dish-footer">
+              <span class="price-tag">R$ 62</span>
+              <a href="#contato" class="order-btn-sm">Pedir <i data-lucide="arrow-right"
+                  style="width:14px;height:14px;"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- ABADEJO GRELHADO -->
+        <div class="dish-card reveal">
+          <img class="dish-img" src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=500&q=80"
+            alt="Abadejo Grelhado">
+          <div class="dish-body">
+            <h3>Abadejo Grelhado</h3>
+            <p class="desc">Filé de abadejo grelhado ao molho de ervas finas, servido com arroz e pirão de peixe.</p>
+            <div class="dish-footer">
+              <span class="price-tag">R$ 56</span>
+              <a href="#contato" class="order-btn-sm">Pedir <i data-lucide="arrow-right"
+                  style="width:14px;height:14px;"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- FILÉ À MODA DA CASA -->
+        <div class="dish-card reveal">
+          <span class="badge-tag">Especialidade</span>
+          <img class="dish-img" src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=500&q=80"
+            alt="Filé à Moda da Casa">
+          <div class="dish-body">
+            <h3>Filé à Moda da Casa</h3>
+            <p class="desc">Filé mignon grelhado com bacon, servido com batata gomo, ervilha, cebola e palmito.</p>
+            <div class="dish-footer">
+              <span class="price-tag">R$ 58</span>
+              <a href="#contato" class="order-btn-sm">Pedir <i data-lucide="arrow-right"
+                  style="width:14px;height:14px;"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- SALADA CAIPIRÃO -->
+        <div class="dish-card reveal">
+          <img class="dish-img" src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=500&q=80"
+            alt="Salada Caipirão">
+          <div class="dish-body">
+            <h3>Salada Caipirão</h3>
+            <p class="desc">Mix refrescante de alface, tomate cereja, palmito, cebola roxa, cenoura ralada e azeitonas.
+            </p>
+            <div class="dish-footer">
+              <span class="price-tag">R$ 30</span>
+              <a href="#contato" class="order-btn-sm">Pedir <i data-lucide="arrow-right"
+                  style="width:14px;height:14px;"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- PETIT GATEAU -->
+        <div class="dish-card reveal">
+          <img class="dish-img" src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=500&q=80"
+            alt="Petit Gateau">
+          <div class="dish-body">
+            <h3>Petit Gateau</h3>
+            <p class="desc">Bolo quente de chocolate com recheio cremoso, acompanhado de sorvete de creme.</p>
+            <div class="dish-footer">
+              <span class="price-tag">R$ 22</span>
+              <a href="#contato" class="order-btn-sm">Pedir <i data-lucide="arrow-right"
+                  style="width:14px;height:14px;"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-cta reveal">
+        <button id="toggleMenuBtn" class="btn btn-outline">Ver cardápio completo <i data-lucide="chevron-down"
+            style="width:16px;height:16px; transition: transform .25s ease;"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== SOBRE ===================== -->
+  <section class="about" id="sobre">
+    <div class="container about-grid">
+      <div class="about-img-wrap reveal">
+        <img src="https://images.unsplash.com/photo-1559925393-8be0ec4767c8?w=600&q=80"
+          alt="Interior aconchegante do restaurante Caipirão">
+        <div class="about-stat-card">
+          <span class="num">15+</span>
+          <span class="lbl">anos de tradição</span>
+        </div>
+      </div>
+      <div class="about-copy reveal">
+        <span class="eyebrow">Nossa história</span>
+        <h2>Tempero de família, há mais de uma década em Salto.</h2>
+        <p>O Caipirão nasceu da cozinha de casa, com receitas passadas de geração em geração. Hoje, levamos esse mesmo
+          cuidado pra mesa de centenas de famílias todos os dias, com ingredientes selecionados e o tempero que só quem
+          ama cozinhar sabe fazer.</p>
+        <div class="about-features">
+          <div class="feature-item">
+            <span class="icon-circle"><i data-lucide="heart-handshake"></i></span>
+            <div>
+              <h4>Atendimento de perto</h4>
+              <p>Tratamos cada cliente como parte da família.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <span class="icon-circle"><i data-lucide="leaf"></i></span>
+            <div>
+              <h4>Ingredientes frescos</h4>
+              <p>Compra diária direto de fornecedores locais.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <span class="icon-circle"><i data-lucide="clock"></i></span>
+            <div>
+              <h4>Pontualidade</h4>
+              <p>Seu pedido sai no horário combinado, sempre.</p>
+            </div>
+          </div>
+          <div class="feature-item">
+            <span class="icon-circle"><i data-lucide="award"></i></span>
+            <div>
+              <h4>Qualidade constante</h4>
+              <p>O mesmo padrão de sabor desde o primeiro dia.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== COMO PEDIR ===================== -->
+  <section class="how-it-works">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">É rapidinho</span>
+        <h2>Como pedir</h2>
+        <p>Três passos entre você e o sabor de casa.</p>
+      </div>
+      <div class="steps-row">
+        <div class="step-card reveal">
+          <span class="step-num"><i data-lucide="book-open"></i></span>
+          <h3>Escolha o prato</h3>
+          <p>Navegue pelo cardápio e escolha o que mais combina com seu dia.</p>
+        </div>
+        <div class="step-card reveal">
+          <span class="step-num"><i data-lucide="message-circle"></i></span>
+          <h3>Faça seu pedido</h3>
+          <p>Confirme pelo WhatsApp e aguarde a confirmação do seu pedido.</p>
+        </div>
+        <div class="step-card reveal">
+          <span class="step-num"><i data-lucide="home"></i></span>
+          <h3>Receba em casa</h3>
+          <p>Acompanhe a entrega e receba tudo fresquinho, no conforto da sua casa.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== GALERIA ===================== -->
+  <section class="gallery">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Por dentro do Caipirão</span>
+        <h2>Galeria</h2>
+        <p>Um pouco do nosso ambiente, dos nossos pratos e de quem faz tudo acontecer.</p>
+      </div>
+      <div class="gallery-grid reveal">
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=700&q=80"
+            alt="Ambiente do restaurante" loading="lazy">
+          <span class="tag">Nosso salão</span>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1432139509613-5c4255815697?w=400&q=80" alt="Prato especial"
+            loading="lazy">
+          <span class="tag">Prato do dia</span>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?w=400&q=80" alt="Equipe da cozinha"
+            loading="lazy">
+          <span class="tag">Nossa equipe</span>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1466637574441-749b8f19452f?w=400&q=80" alt="Preparo dos pratos"
+            loading="lazy">
+          <span class="tag">Cozinha</span>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=400&q=80" alt="Mesa posta com pratos"
+            loading="lazy">
+          <span class="tag">Mesa posta</span>
+        </div>
+        <div class="gallery-item">
+          <img src="https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?w=400&q=80"
+            alt="Marmita embalada para entrega" loading="lazy">
+          <span class="tag">Delivery</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== LOCALIZAÇÃO ===================== -->
+  <section class="location" id="contato">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Onde estamos</span>
+        <h2>Localização</h2>
+        <p>Visite a gente ou peça pra receber no conforto da sua casa.</p>
+      </div>
+      <div class="location-grid">
+        <div class="map-wrap reveal">
+          <iframe id="locMapIframe"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3676.0125740417937!2d-47.286370423854746!3d-23.20077421876527!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94cf50053ab5b0eb%3A0x8670bf7e3e2cd029!2sAv.%20Dom%20Pedro%20II%2C%2012%20-%20Centro%2C%20Salto%20-%20SP%2C%2013320-240!5e0!3m2!1spt-BR!2sbr!4v1719163200000"
+            allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            title="Mapa da localização do Caipirão em Salto/SP"></iframe>
+        </div>
+        <div class="location-info reveal">
+          <h3 id="locTitle">Caipirão — Centro, Salto/SP</h3>
+          <div class="loc-item">
+            <span class="icon-circle"><i data-lucide="map-pin"></i></span>
+            <div>
+              <h4>Endereço</h4>
+              <p id="locAddress">Av. Dom Pedro II, 12 — Centro, Salto/SP</p>
+            </div>
+          </div>
+          <div class="loc-item">
+            <span class="icon-circle"><i data-lucide="clock"></i></span>
+            <div>
+              <h4>Horário</h4>
+              <p id="locHours">Segunda: Fechado<br>Terça: 11h às 15h<br>Quarta a Sexta: 11h às 15h e 18h às
+                22h<br>Sábado: 11h às 16h e 18h às 22h<br>Domingo: 11h às 17h</p>
+            </div>
+          </div>
+          <div class="loc-item">
+            <span class="icon-circle"><i data-lucide="phone"></i></span>
+            <div>
+              <h4>WhatsApp</h4>
+              <p id="locPhone">(11) 4029-7707</p>
+            </div>
+          </div>
+          <a href="https://wa.me/551140297707" class="btn btn-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="margin-right: 8px;">
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.746.953 3.71 1.458 5.705 1.459h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+            </svg>
+            Falar no WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CTA FINAL ===================== -->
+  <section class="final-cta">
+    <div class="container">
+      <h2 class="reveal">Peça agora e receba o sabor do Caipirão na sua casa.</h2>
+      <a href="https://wa.me/551140297707" class="btn btn-primary reveal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="margin-right: 8px;">
+          <path
+            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.746.953 3.71 1.458 5.705 1.459h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+        </svg>
+        Fazer Pedido
+      </a>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#home" class="logo">
+            <span class="mark"><i data-lucide="soup"></i></span>
+            Caipirão
+          </a>
+          <p id="footerDesc">Comida de verdade, com tempero de casa. Marmitas e pratos executivos, todos os dias.</p>
+          <div class="social-row">
+            <a href="https://www.instagram.com/restaurantecaipiraooficial/" target="_blank" aria-label="Instagram"
+              class="instagram-link">
+
+              <svg width="22" height="22" viewBox="0 0 32 32" fill="currentColor">
+                <g>
+                  <path
+                    d="M22.3,8.4c-0.8,0-1.4,0.6-1.4,1.4c0,0.8,0.6,1.4,1.4,1.4c0.8,0,1.4-0.6,1.4-1.4C23.7,9,23.1,8.4,22.3,8.4z" />
+                  <path
+                    d="M16,10.2c-3.3,0-5.9,2.7-5.9,5.9s2.7,5.9,5.9,5.9s5.9-2.7,5.9-5.9S19.3,10.2,16,10.2z M16,19.9c-2.1,0-3.8-1.7-3.8-3.8   c0-2.1,1.7-3.8,3.8-3.8c2.1,0,3.8,1.7,3.8,3.8C19.8,18.2,18.1,19.9,16,19.9z" />
+                  <path
+                    d="M20.8,4h-9.5C7.2,4,4,7.2,4,11.2v9.5c0,4,3.2,7.2,7.2,7.2h9.5c4,0,7.2-3.2,7.2-7.2v-9.5C28,7.2,24.8,4,20.8,4z M25.7,20.8   c0,2.7-2.2,5-5,5h-9.5c-2.7,0-5-2.2-5-5v-9.5c0-2.7,2.2-5,5-5h9.5c2.7,0,5,2.2,5,5V20.8z" />
+                </g>
+              </svg>
+
+            </a>
+            <a href="https://wa.me/551140297707" target="_blank" aria-label="WhatsApp"
+              style="display: flex; align-items: center; justify-content: center;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.746.953 3.71 1.458 5.705 1.459h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+              </svg>
+            </a>
+            <a href="https://www.ifood.com.br/delivery/salto-sp/restaurante-caipirao-salto-centro/1bdcdcd2-3217-4611-88c1-5c55a49a6837"
+              target="_blank" aria-label="iFood" id="footerIFoodLink"><i data-lucide="utensils-crossed"
+                style="width:18px;height:18px;"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Navegação</h4>
+          <a href="#home">Home</a>
+          <a href="#cardapio">Cardápio</a>
+          <a href="#sobre">Sobre</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contato</h4>
+          <a href="https://wa.me/551140297707">(11) 4029-7707</a>
+          <p>contato@caipirao.com.br</p>
+        </div>
+        <div class="footer-col">
+          <h4>Endereço</h4>
+          <p id="footerAddrLine1">Av. Dom Pedro II, 12</p>
+          <p id="footerAddrLine2">Centro — Salto/SP</p>
+          <p id="footerAddrLine3">CEP 13320-000</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Caipirão. Todos os direitos reservados.</span>
+        <span>Feito com carinho em Salto/SP</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== FLOATING BUTTONS ===================== -->
+  <a href="https://wa.me/551140297707" class="whatsapp-float" aria-label="Falar no WhatsApp">
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
+      <path
+        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.746.953 3.71 1.458 5.705 1.459h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+    </svg>
+  </a>
+
+  <div class="mobile-order-fixed">
+    <a href="#contato" class="btn btn-primary"><i data-lucide="shopping-bag" style="width:16px;height:16px;"></i> Peça
+      Agora</a>
+  </div>
+
+  <script>
+
+    // Renderiza todos os ícones Lucide (data-lucide="...") da página
+    if (window.lucide) { lucide.createIcons(); }
+
+    // Loader
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        const loader = document.getElementById('loader');
+        if (loader) {
+          loader.classList.add('hide');
+        }
+      }, 1000);
+    });
+
+    // Navbar scroll state
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 10);
+    });
+
+    // ===== Menu mobile (hamburger) =====
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    // Ícones em SVG puro, sem depender do lucide pra essa troca (evita o bug de variável inexistente)
+    const menuIconSVG = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <line x1="3" y1="12" x2="21" y2="12"/>
+        <line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>`;
+    const closeIconSVG = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="18" y1="6" x2="6" y2="18"/>
+        <line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>`;
+
+    hamburgerBtn.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.toggle('open');
+      hamburgerBtn.innerHTML = isOpen ? closeIconSVG : menuIconSVG;
+      hamburgerBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    mobileMenu.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        hamburgerBtn.innerHTML = menuIconSVG;
+        hamburgerBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // ===== Toggle Cardápio Completo =====
+    const toggleMenuBtn = document.getElementById('toggleMenuBtn');
+    const extendedMenu = document.getElementById('extendedMenu');
+
+    toggleMenuBtn.addEventListener('click', () => {
+      const isExpanded = extendedMenu.classList.toggle('show');
+      if (isExpanded) {
+        toggleMenuBtn.innerHTML = `Ver menos <i data-lucide="chevron-up" style="width:16px;height:16px; transition: transform .25s ease;"></i>`;
+        extendedMenu.querySelectorAll('.reveal').forEach(el => {
+          el.classList.add('in');
+        });
+      } else {
+        toggleMenuBtn.innerHTML = `Ver cardápio completo <i data-lucide="chevron-down" style="width:16px;height:16px; transition: transform .25s ease;"></i>`;
+        document.getElementById('cardapio').scrollIntoView({ behavior: 'smooth' });
+      }
+      if (window.lucide) { lucide.createIcons(); }
+    });
+
+    // Scroll reveal
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach((el, i) => {
+      el.style.transitionDelay = `${(i % 6) * 60}ms`;
+      observer.observe(el);
+    });
+
+    // ===== Unit Switcher & Tray Logic =====
+    const unitsData = {
+      salto: {
+        name: "Salto (Centro)",
+        address: "Av. Dom Pedro II, 12 — Centro, Salto/SP",
+        addrLine1: "Av. Dom Pedro II, 12",
+        addrLine2: "Centro — Salto/SP",
+        addrLine3: "CEP 13320-000",
+        hours: "Segunda: Fechado<br>Terça: 11h às 15h<br>Quarta a Sexta: 11h às 15h e 18h às 22h<br>Sábado: 11h às 16h e 18h às 22h<br>Domingo: 11h às 17h",
+        hoursShort: "Ter a Dom · Horários Variados",
+        phone: "(11) 4029-7707",
+        whatsappUrl: "https://wa.me/551140297707",
+        mapSrc: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3676.0125740417937!2d-47.286370423854746!3d-23.20077421876527!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94cf50053ab5b0eb%3A0x8670bf7e3e2cd029!2sAv.%20Dom%20Pedro%20II%2C%2012%20-%20Centro%2C%20Salto%20-%20SP%2C%2013320-240!5e0!3m2!1spt-BR!2sbr!4v1719163200000",
+        ifoodUrl: "https://www.ifood.com.br/delivery/salto-sp/restaurante-caipirao-salto-centro/1bdcdcd2-3217-4611-88c1-5c55a49a6837"
+      },
+      indaiatuba: {
+        name: "Indaiatuba",
+        address: "Rua Martha Camargo Ifanger, 18 — Vila Homero, Indaiatuba/SP",
+        addrLine1: "Rua Martha Camargo Ifanger, 18",
+        addrLine2: "Vila Homero — Indaiatuba/SP",
+        addrLine3: "CEP 13338-076",
+        hours: "Segunda: Fechado<br>Terça a Sábado: 11h às 15h e 18h às 22h<br>Domingo: 11h às 17h",
+        hoursShort: "Ter a Dom · Horários Variados",
+        phone: "(19) 3885-5434",
+        whatsappUrl: "https://wa.me/551938855434",
+        mapSrc: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3675.275334584288!2d-47.2185208!3d-23.0874558!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94c8b36873523277%3A0x40ef03063f972b2c!2sRua%20Martha%20Camargo%20Ifanger%2C%2018%20-%20Vila%20Homero%2C%20Indaiatuba%20-%20SP%2C%2013338-076!5e0!3m2!1spt-BR!2sbr!4v1700000000000",
+        ifoodUrl: "https://www.ifood.com.br/delivery/salto-sp/restaurante-caipirao-centro/76800d02-4022-4a0b-8ec6-368297b4816c"
+      },
+      campinas: {
+        name: "Campinas",
+        address: "Av. Francisco Glicério, 1234 — Centro, Campinas/SP",
+        addrLine1: "Av. Francisco Glicério, 1234",
+        addrLine2: "Centro — Campinas/SP",
+        addrLine3: "CEP 13012-000",
+        hours: "Segunda: Fechado<br>Terça a Sábado: 11h às 15h e 18h às 22h<br>Domingo: 11h às 17h",
+        hoursShort: "Ter a Dom · Horários Variados",
+        phone: "(19) 3234-5678",
+        whatsappUrl: "https://wa.me/551932345678",
+        mapSrc: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3675.2066378252277!2d-47.0616111!3d-22.9055556!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94c8c8c50e2908f5%3A0x7d02a7b8e192ff8c!2sAv.%20Francisco%20Glic%C3%A9rio%20-%20Centro%2C%20Campinas%20-%20SP!5e0!3m2!1spt-BR!2sbr!4v1700000000000",
+        ifoodUrl: "https://www.ifood.com.br/delivery/campinas-sp/restaurante-caipirao-campinas-centro/96800d02-4022-4a0b-8ec6-368297b4816c"
+      }
+    };
+
+    // Tray Elements
+    const trayOverlay = document.getElementById('unitSelectorTray');
+    const trayTrigger = document.getElementById('unitSelectorTrigger');
+    const trayCloseBtn = document.getElementById('unitTrayCloseBtn');
+    const trayBackdrop = document.getElementById('unitTrayBackdrop');
+    const unitCards = document.querySelectorAll('.unit-card');
+    const selectedUnitLabel = document.getElementById('selectedUnitLabel');
+
+    function openTray() {
+      if (trayOverlay) trayOverlay.classList.add('active');
+      if (trayTrigger) trayTrigger.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeTray() {
+      if (trayOverlay) trayOverlay.classList.remove('active');
+      if (trayTrigger) trayTrigger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    if (trayTrigger) {
+      trayTrigger.addEventListener('click', openTray);
+    }
+    if (trayCloseBtn) {
+      trayCloseBtn.addEventListener('click', closeTray);
+    }
+    if (trayBackdrop) {
+      trayBackdrop.addEventListener('click', closeTray);
+    }
+
+    // Keyboard ESC to close
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && trayOverlay && trayOverlay.classList.contains('active')) {
+        closeTray();
+      }
+    });
+
+    // Card Selection
+    unitCards.forEach(card => {
+      card.addEventListener('click', () => {
+        const unitKey = card.getAttribute('data-unit');
+
+        // Update active class on cards
+        unitCards.forEach(c => c.classList.remove('active'));
+        card.classList.add('active');
+
+        // Update selected label in Navbar
+        if (selectedUnitLabel) {
+          selectedUnitLabel.textContent = unitsData[unitKey].name;
+        }
+
+        // Trigger updates with animations
+        updateUnitDetails(unitKey);
+
+        // Close modal tray
+        setTimeout(closeTray, 300);
+      });
+    });
+
+    function updateUnitDetails(unitKey) {
+      const data = unitsData[unitKey];
+      if (!data) return;
+
+      // Select elements to animate
+      const animElementsIds = [
+        'infoHours', 'infoLocal', 'infoPhone',
+        'locTitle', 'locAddress', 'locHours', 'locPhone',
+        'footerAddrLine1', 'footerAddrLine2', 'footerAddrLine3'
+      ];
+
+      const animElements = animElementsIds
+        .map(id => document.getElementById(id))
+        .filter(el => el !== null);
+
+      const mapIframe = document.getElementById('locMapIframe');
+      if (mapIframe) animElements.push(mapIframe);
+
+      // Add fade classes
+      animElements.forEach(el => {
+        el.classList.add('fade-transitionable');
+        el.classList.add('fade-updating');
+      });
+
+      // Update details after fade out
+      setTimeout(() => {
+        // Update Info Bar
+        const infoHours = document.getElementById('infoHours');
+        const infoLocal = document.getElementById('infoLocal');
+        const infoPhone = document.getElementById('infoPhone');
+        if (infoHours) infoHours.textContent = data.hoursShort;
+        if (infoLocal) {
+          if (unitKey === 'salto') infoLocal.textContent = 'Centro — Salto/SP';
+          else if (unitKey === 'indaiatuba') infoLocal.textContent = 'Vila Homero — Indaiatuba/SP';
+          else infoLocal.textContent = 'Centro — Campinas/SP';
+        }
+        if (infoPhone) infoPhone.textContent = data.phone;
+
+        // Update Location Section
+        const locTitle = document.getElementById('locTitle');
+        const locAddress = document.getElementById('locAddress');
+        const locHours = document.getElementById('locHours');
+        const locPhone = document.getElementById('locPhone');
+        if (locTitle) {
+          if (unitKey === 'salto') locTitle.textContent = 'Caipirão — Centro, Salto/SP';
+          else if (unitKey === 'indaiatuba') locTitle.textContent = 'Caipirão — Vila Homero, Indaiatuba/SP';
+          else locTitle.textContent = 'Caipirão — Centro, Campinas/SP';
+        }
+        if (locAddress) locAddress.textContent = data.address;
+        if (locHours) locHours.innerHTML = data.hours;
+        if (locPhone) locPhone.textContent = data.phone;
+        if (mapIframe) mapIframe.src = data.mapSrc;
+
+        // Update Footer elements
+        const footerAddrLine1 = document.getElementById('footerAddrLine1');
+        const footerAddrLine2 = document.getElementById('footerAddrLine2');
+        const footerAddrLine3 = document.getElementById('footerAddrLine3');
+        const footerIFoodLink = document.getElementById('footerIFoodLink');
+        if (footerAddrLine1) footerAddrLine1.textContent = data.addrLine1;
+        if (footerAddrLine2) footerAddrLine2.textContent = data.addrLine2;
+        if (footerAddrLine3) footerAddrLine3.textContent = data.addrLine3;
+        if (footerIFoodLink) footerIFoodLink.href = data.ifoodUrl;
+
+        // Update all WhatsApp links dynamically
+        const waLinks = document.querySelectorAll('a[href*="wa.me/"]');
+        waLinks.forEach(link => {
+          link.href = data.whatsappUrl;
+          if (link.textContent.includes('4029') || link.textContent.includes('3885') || link.textContent.includes('3234') || link.textContent.trim().startsWith('(')) {
+            link.textContent = data.phone;
+          }
+        });
+
+        // Fade in
+        animElements.forEach(el => {
+          el.classList.remove('fade-updating');
+        });
+      }, 250);
+    }
+  </script>
+
+</body>
+
+</html>
